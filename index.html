@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vendor Communication Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Vendor Communication Assistant</h1>
+  <div class="muted">Build: 2026-01-25</div>
+
+  <label>Program / Season:</label>
+  <input id="programName" type="text" placeholder="e.g., Fall 2026 Knitwear" />
+
+  <label>Issue Type:</label>
+  <select id="issueType">
+    <option value="fit">Fit Issue</option>
+    <option value="construction">Construction Issue</option>
+    <option value="color">Color Issue</option>
+    <option value="packaging">Packaging Issue</option>
+  </select>
+
+  <label>Severity:</label>
+  <select id="severity">
+    <option value="minor">Minor</option>
+    <option value="major">Major</option>
+    <option value="critical">Critical</option>
+  </select>
+
+  <label>Due (business days):</label>
+  <input id="dueDays" type="number" min="0" step="1" value="5" />
+
+  <label>Details:</label>
+  <textarea id="details" placeholder="Describe the issue..."></textarea>
+
+  <div class="buttonRow">
+    <button id="generateBtn">Generate Message</button>
+    <button id="copyBtn" type="button" disabled>Copy to Clipboard</button>
+  </div>
+
+  <h2>Vendor Message:</h2>
+  <pre id="output" aria-live="polite"></pre>
+
+  <h2>Saved Log:</h2>
+  <div class="buttonRow">
+    <button id="exportLogBtn" type="button">Export Log (JSON)</button>
+    <button id="clearLogBtn" type="button">Clear Log</button>
+  </div>
+  <div id="log"></div>
+
+  <script src="script.js?v=20260125"></script>
+</body>
+</html>
